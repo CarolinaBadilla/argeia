@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>argeia — Ideas que avanzan | Software, IA Aplicada y Hardware</title>
+  <meta name="description" content="En argeia diseñamos soluciones tecnológicas integrales —combinando software, inteligencia artificial y hardware— desde Neuquén, Patagonia Argentina. Conocé Che, Raúl, nuestro primer producto." />
+  <meta name="theme-color" content="#041B1A" />
+  <meta property="og:title" content="argeia — Ideas que avanzan" />
+  <meta property="og:description" content="Desarrollamos software, inteligencia aplicada e integración con hardware para transformar operaciones reales." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Google Fonts: Poppins (brand & display) + Plus Jakarta Sans (clean UI & body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Canvas (Subtle Brandboard Luminous Waves) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--top"></div>
+    <div class="ambient-orb ambient-orb--mid"></div>
+    <div class="ambient-grid"></div>
+    <svg class="ambient-wave ambient-wave--hero" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="wave-glow-1" x1="0" y1="260" x2="1100" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0C3D3B" stop-opacity="0.0" />
+          <stop offset="35%" stop-color="#228B82" stop-opacity="0.34" />
+          <stop offset="68%" stop-color="#58CEB3" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#041B1A" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="wave-fill-1" x1="0" y1="140" x2="900" y2="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#228B82" stop-opacity="0.22" />
+          <stop offset="55%" stop-color="#0C3D3B" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#041B1A" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="wave-glow-2" x1="200" y1="420" x2="1440" y2="180" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#041B1A" stop-opacity="0.0" />
+          <stop offset="45%" stop-color="#58CEB3" stop-opacity="0.32" />
+          <stop offset="80%" stop-color="#228B82" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#041B1A" stop-opacity="0.0" />
+        </linearGradient>
+      </defs>
+      <path d="M-80 280 C 260 110, 620 155, 980 355 C 1180 465, 1340 430, 1520 320 L 1520 520 L -80 520 Z" fill="url(#wave-fill-1)" />
+      <path d="M-80 280 C 260 110, 620 155, 980 355 C 1180 465, 1340 430, 1520 320" stroke="url(#wave-glow-1)" stroke-width="2.2" />
+      <path d="M-60 355 C 240 210, 560 135, 940 245 C 1190 318, 1340 285, 1520 215" stroke="url(#wave-glow-2)" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <!-- A. NAVBAR FIJA -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="brand" aria-label="argeia — Inicio">
+        <svg class="brand__icon" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nav-a-grad" x1="18" y1="86" x2="96" y2="14" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#176B64" />
+              <stop offset="48%" stop-color="#289A8E" />
+              <stop offset="100%" stop-color="#58CEB3" />
+            </linearGradient>
+            <linearGradient id="nav-orbit-grad" x1="8" y1="88" x2="112" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#176E67" />
+              <stop offset="45%" stop-color="#279A8E" />
+              <stop offset="100%" stop-color="#6CE2C6" />
+            </linearGradient>
+            <mask id="nav-orbit-cut">
+              <rect width="120" height="100" fill="white" />
+              <path d="M 10 79 C 24 89, 76 68, 108 37" stroke="black" stroke-width="11" stroke-linecap="round" fill="none" />
+            </mask>
+          </defs>
+          <g mask="url(#nav-orbit-cut)">
+            <path d="M 60 11 C 54.5 11, 50.5 14.2, 47.6 19.2 L 19.5 68.5 L 38.2 68.5 L 57.6 33.4 C 58.6 31.6, 61.4 31.6, 62.4 33.4 L 87.2 86.2 C 88.2 88.2, 90.2 89.5, 92.5 89.5 L 106.5 89.5 L 72.4 19.2 C 69.5 14.2, 65.5 11, 60 11 Z" fill="url(#nav-a-grad)" />
+          </g>
+          <path d="M 18 63.5 C 7 74.5, 7.5 84.5, 19.5 86.2 C 39.5 89, 80.5 68.5, 105.5 41.2 C 113.5 32.5, 111.2 26.8, 101.8 27.6 C 97.6 28, 93.8 29.2, 91.2 30.6 C 95.5 29.5, 101.2 29.6, 102.6 32.4 C 104.2 35.4, 96.8 43.2, 84.5 52.6 C 63.2 68.8, 34.5 79.6, 20.5 77.6 C 14.2 76.7, 13.6 71.2, 18 63.5 Z" fill="url(#nav-orbit-grad)" />
+        </svg>
+        <span class="brand__wordmark">argeia</span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Navegación principal">
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#que-hacemos" class="nav-link">Qué hacemos</a>
+        <a href="#che-raul" class="nav-link">Che, Raúl</a>
+        <a href="#equipo" class="nav-link">Equipo</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="#contacto" class="btn btn--outline-glow btn--sm">Hablemos</a>
+        <button class="hamburger" id="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu__inner">
+        <a href="#nosotros" class="mobile-menu__link">Nosotros</a>
+        <a href="#que-hacemos" class="mobile-menu__link">Qué hacemos</a>
+        <a href="#che-raul" class="mobile-menu__link">Che, Raúl</a>
+        <a href="#equipo" class="mobile-menu__link">Equipo</a>
+        <a href="#contacto" class="mobile-menu__link">Contacto</a>
+        <div class="mobile-menu__cta">
+          <a href="#contacto" class="btn btn--primary btn--full">Solicitar Demo</a>
+          <a href="https://cheraul.com.ar" target="_blank" rel="noopener noreferrer" class="btn btn--outline-glow btn--full">Ver Che, Raúl en vivo</a>
+        </div>
+        <p class="mobile-menu__tagline">INNOVACIÓN · TECNOLOGÍA · FUTURO</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. HERO SECTION -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-pill__dot" aria-hidden="true"></span>
+            <span>INNOVACIÓN · TECNOLOGÍA · FUTURO · DESDE PATAGONIA</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="text-gradient">Ideas que avanzan:</span> desarrollamos software e inteligencia aplicada para transformar operaciones.
+          </h1>
+
+          <p class="hero__subtitle">
+            En <strong>argeia</strong> diseñamos soluciones tecnológicas integrales —combinando software, inteligencia artificial y hardware— para resolver problemas reales de distintos rubros sin fricción.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#che-raul" class="btn btn--primary btn--lg">
+              <span>Conocer Che, Raúl</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contacto" class="btn btn--outline-glow btn--lg">Contactar al equipo</a>
+          </div>
+
+          <div class="hero__pillars" aria-label="Pilares de marca">
+            <div class="hero__pillar-item">
+              <span class="hero__pillar-value">Software + IA</span>
+              <span class="hero__pillar-label">Plataformas y asistentes</span>
+            </div>
+            <div class="hero__pillar-divider" aria-hidden="true"></div>
+            <div class="hero__pillar-item">
+              <span class="hero__pillar-value">Hardware &amp; IoT</span>
+              <span class="hero__pillar-label">Sensometría y campo</span>
+            </div>
+            <div class="hero__pillar-divider" aria-hidden="true"></div>
+            <div class="hero__pillar-item">
+              <span class="hero__pillar-value">Neuquén, AR</span>
+              <span class="hero__pillar-label">Patagonia tecnológica</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composición visual futurista derecha -->
+        <div class="hero__visual reveal reveal--delay-1" aria-label="Panel visual de estado operativo en tiempo real">
+          <div class="hero-stage">
+            <!-- Ondas luminosas orbitales estilo brandboard -->
+            <svg class="hero-stage__waves" viewBox="0 0 560 520" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="stage-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#58CEB3" stop-opacity="0.28" />
+                  <stop offset="55%" stop-color="#228B82" stop-opacity="0.1" />
+                  <stop offset="100%" stop-color="#041B1A" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="ring-stroke" x1="40" y1="420" x2="510" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#228B82" stop-opacity="0.1" />
+                  <stop offset="50%" stop-color="#58CEB3" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#228B82" stop-opacity="0.12" />
+                </linearGradient>
+              </defs>
+              <circle cx="280" cy="260" r="220" fill="url(#stage-glow)" />
+              <ellipse cx="280" cy="265" rx="235" ry="118" transform="rotate(-22 280 265)" stroke="url(#ring-stroke)" stroke-width="1.5" />
+              <ellipse cx="280" cy="265" rx="188" ry="86" transform="rotate(-22 280 265)" stroke="#58CEB3" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 8" />
+              <path d="M 10 430 C 145 310, 320 300, 550 385" stroke="url(#ring-stroke)" stroke-width="1.8" />
+              <path d="M 30 460 C 190 360, 360 355, 540 430" stroke="#228B82" stroke-opacity="0.32" stroke-width="1.2" />
+            </svg>
+
+            <!-- Tarjeta principal central: Núcleo Operativo argeia -->
+            <div class="telemetry-card telemetry-card--main glass-card">
+              <div class="telemetry-card__header">
+                <div class="telemetry-card__title-group">
+                  <span class="status-dot status-dot--live"></span>
+                  <span class="telemetry-card__kicker">NÚCLEO OPERATIVO · EN VIVO</span>
+                </div>
+                <span class="telemetry-badge">SYNC 99.9%</span>
+              </div>
+
+              <div class="telemetry-card__body">
+                <div class="telemetry-stream">
+                  <div class="telemetry-stream__row">
+                    <span class="telemetry-stream__icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                    </span>
+                    <div class="telemetry-stream__text">
+                      <strong>Reporte de voz estructurado</strong>
+                      <span>Bomba B-04 · Temperatura estabilizada tras purga</span>
+                    </div>
+                    <time>06:42</time>
+                  </div>
+
+                  <div class="telemetry-stream__row">
+                    <span class="telemetry-stream__icon telemetry-stream__icon--mint">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                    </span>
+                    <div class="telemetry-stream__text">
+                      <strong>Sensometría IoT &amp; Webhooks</strong>
+                      <span>Presión línea 2: 41.8 bar · Dentro de rango</span>
+                    </div>
+                    <time>06:44</time>
+                  </div>
+
+                  <div class="telemetry-stream__row">
+                    <span class="telemetry-stream__icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                    <div class="telemetry-stream__text">
+                      <strong>Bitácora auditable · Ley 25.326</strong>
+                      <span>Traspaso de turno verificado sin pérdida de contexto</span>
+                    </div>
+                    <time>07:00</time>
+                  </div>
+                </div>
+
+                <!-- Mini waveform animada -->
+                <div class="signal-bar" aria-hidden="true">
+                  <div class="signal-bar__label">Flujo continuo campo ↔ nube</div>
+                  <div class="signal-bars">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta flotante superior izquierda -->
+            <div class="floating-chip floating-chip--top glass-card">
+              <div class="floating-chip__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              </div>
+              <div>
+                <span class="floating-chip__label">IA Aplicada</span>
+                <strong class="floating-chip__value">Che, Raúl activo</strong>
+              </div>
+            </div>
+
+            <!-- Tarjeta flotante inferior derecha -->
+            <div class="floating-chip floating-chip--bottom glass-card">
+              <div class="floating-chip__icon floating-chip__icon--teal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h3v3H7z"/><path d="M14 7h3v3h-3z"/><path d="M7 14h3v3H7z"/><path d="M14 14h3v3h-3z"/></svg>
+              </div>
+              <div>
+                <span class="floating-chip__label">Integración sin fricción</span>
+                <strong class="floating-chip__value">APIs · IoT · Radios</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. SOBRE NOSOTROS & QUÉ HACEMOS -->
+    <section class="section" id="nosotros">
+      <div class="container">
+        <div class="about-header reveal">
+          <div class="about-header__copy">
+            <span class="section-tag">SOBRE NOSOTROS</span>
+            <h2 class="section-title">Tecnología cercana, inteligente y pensada para la realidad operativa</h2>
+          </div>
+          <div class="about-header__narrative">
+            <p>
+              Somos una startup tecnológica fundada en <strong>Neuquén (Patagonia Argentina)</strong> dedicada a crear soluciones de software e integración de hardware para empresas de múltiples industrias.
+            </p>
+            <p>
+              Creemos en una tecnología que acompaña el criterio humano: sistemas ágiles, seguros y fáciles de usar que se adaptan a la infraestructura que cada organización ya tiene, sin obligarla a empezar de cero.
+            </p>
+          </div>
+        </div>
+
+        <!-- Franja de identidad / pilares de marca -->
+        <div class="brand-manifesto glass-card reveal" aria-label="Manifiesto de marca argeia">
+          <div class="brand-manifesto__dots" aria-hidden="true">
+            <span style="background:#0C3D3B"></span>
+            <span style="background:#228B82"></span>
+            <span style="background:#58CEB3"></span>
+            <span style="background:#EDEBE1"></span>
+          </div>
+          <div class="brand-manifesto__text">
+            <span class="brand-manifesto__pillars">INNOVACIÓN · TECNOLOGÍA · FUTURO</span>
+            <span class="brand-manifesto__motto">IDEAS QUE AVANZAN</span>
+          </div>
+        </div>
+
+        <!-- 3 Tarjetas de pilares (Qué hacemos) -->
+        <div class="pillars-anchor" id="que-hacemos">
+          <div class="pillars-intro reveal">
+            <span class="section-tag">QUÉ HACEMOS</span>
+            <h3 class="pillars-intro__title">Capacidades integrales de punta a punta</h3>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card glass-card reveal">
+              <div class="pillar-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m18 16 4-4-4-4" />
+                  <path d="m6 8-4 4 4 4" />
+                  <path d="m14.5 4-5 16" />
+                </svg>
+              </div>
+              <span class="pillar-card__num">01</span>
+              <h4 class="pillar-card__title">Software &amp; IA Aplicada</h4>
+              <p class="pillar-card__desc">
+                Desarrollo de plataformas web, asistentes conversacionales y automatización inteligente de procesos diseñados para integrarse con la rutina real de cada equipo.
+              </p>
+              <ul class="pillar-card__tags">
+                <li>Plataformas Web</li>
+                <li>Asistentes IA</li>
+                <li>Automatización</li>
+              </ul>
+            </article>
+
+            <article class="pillar-card glass-card reveal reveal--delay-1">
+              <div class="pillar-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="16" height="16" x="4" y="4" rx="2" />
+                  <rect width="6" height="6" x="9" y="9" rx="1" />
+                  <path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" />
+                </svg>
+              </div>
+              <span class="pillar-card__num">02</span>
+              <h4 class="pillar-card__title">Integración con Hardware &amp; IoT</h4>
+              <p class="pillar-card__desc">
+                Conexión con sensores existentes, radios y dispositivos físicos personalizados para entornos exigentes, extendiendo la vida útil de tu equipamiento actual.
+              </p>
+              <ul class="pillar-card__tags">
+                <li>Sensometría</li>
+                <li>Radios &amp; IoT</li>
+                <li>Embebidos</li>
+              </ul>
+            </article>
+
+            <article class="pillar-card glass-card reveal reveal--delay-2">
+              <div class="pillar-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <span class="pillar-card__num">03</span>
+              <h4 class="pillar-card__title">Seguridad y Cumplimiento</h4>
+              <p class="pillar-card__desc">
+                Arquitectura diseñada bajo estándares de ciberseguridad industrial y cumplimiento de la Ley 25.326 de Protección de Datos Personales (Hábeas Data).
+              </p>
+              <ul class="pillar-card__tags">
+                <li>Ciberseguridad</li>
+                <li>Ley 25.326</li>
+                <li>Trazabilidad</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. PRODUCTO INSIGNIA: "CHE, RAÚL" -->
+    <section class="section section--product" id="che-raul">
+      <div class="container">
+        <div class="product-shell glass-card reveal">
+          <!-- Glow ambiental interno -->
+          <div class="product-shell__glow" aria-hidden="true"></div>
+
+          <!-- Encabezado y Award Badge -->
+          <div class="product-header">
+            <div class="award-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+              <span>PRIMER PRODUCTO · GANADOR 1° PUESTO HACKATHON VACA MUERTA BUILD (54% DE LOS VOTOS)</span>
+            </div>
+
+            <div class="product-brand-row">
+              <div>
+                <div class="product-subbrand">
+                  <span class="product-subbrand__name">Che, Raúl</span>
+                  <span class="product-subbrand__by">by <strong>argeia</strong></span>
+                </div>
+                <h2 class="product-title">Continuidad operativa inteligente para cada cambio de turno</h2>
+              </div>
+
+              <a href="https://cheraul.com.ar" target="_blank" rel="noopener noreferrer" class="btn btn--primary product-top-cta">
+                <span>Ver Demo en Vivo (cheraul.com.ar)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" x2="21" y1="14" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Problema y Solución -->
+          <div class="problem-solution">
+            <div class="ps-box ps-box--challenge">
+              <div class="ps-box__label">
+                <span class="ps-dot ps-dot--muted"></span>
+                EL DESAFÍO
+              </div>
+              <p>
+                En operaciones continuas por turnos, el conocimiento crítico de eventos, fallas y maniobras suele perderse en registros manuales o charlas informales al rotar el personal, generando demoras y tiempos muertos costosos.
+              </p>
+            </div>
+
+            <div class="ps-box ps-box--solution">
+              <div class="ps-box__label">
+                <span class="ps-dot ps-dot--mint"></span>
+                LA SOLUCIÓN
+              </div>
+              <p>
+                <strong>Che, Raúl</strong> es el primer producto desarrollado por <strong>argeia</strong>: un asistente operativo con IA que captura reportes por voz o texto en tiempo real durante la jornada, los organiza en una bitácora auditable y permite que el turno entrante consulte al instante qué ocurrió y cuál es el estado actual de cada equipo.
+              </p>
+              <div class="human-note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4" />
+                  <path d="M12 8h.01" />
+                </svg>
+                <span><strong>Criterio humano primero:</strong> Raúl no toma decisiones autónomas; brinda la información exacta para que las personas decidan.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid: Funcionalidades + Mockup Interactivo -->
+          <div class="product-showcase">
+            <!-- Columna izquierda: 5 Funcionalidades clave -->
+            <div class="features-column">
+              <h3 class="features-column__heading">Funcionalidades clave</h3>
+              <ul class="feature-list">
+                <li class="feature-item">
+                  <span class="feature-item__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                  </span>
+                  <div>
+                    <h4>Lenguaje natural por voz y texto</h4>
+                    <p>Carga de novedades en segundos y consultas inmediatas sin formularios rígidos.</p>
+                  </div>
+                </li>
+
+                <li class="feature-item">
+                  <span class="feature-item__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                  </span>
+                  <div>
+                    <h4>Integración con sensometría y radios</h4>
+                    <p>Conexión directa mediante APIs, Webhooks, IoT y canales de radio ya desplegados.</p>
+                  </div>
+                </li>
+
+                <li class="feature-item">
+                  <span class="feature-item__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  </span>
+                  <div>
+                    <h4>Sistema de alertas cruzadas</h4>
+                    <p>Correlaciona lecturas de sensores con reportes humanos para detectar desvíos a tiempo.</p>
+                  </div>
+                </li>
+
+                <li class="feature-item">
+                  <span class="feature-item__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+                  </span>
+                  <div>
+                    <h4>Evidencia fotográfica y trazabilidad QR</h4>
+                    <p>Fotos en campo vinculadas al historial de cada equipo mediante escaneo de códigos QR.</p>
+                  </div>
+                </li>
+
+                <li class="feature-item">
+                  <span class="feature-item__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                  </span>
+                  <div>
+                    <h4>Tablero gerencial NPT y partes en PDF</h4>
+                    <p>Métricas claras de Tiempo No Productivo (NPT) y exportación automática de partes de turno.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Columna derecha: Mockup Interactivo de cheraul.com.ar -->
+            <div class="mockup-column">
+              <div class="app-mockup" role="region" aria-label="Vista previa interactiva de Che, Raúl">
+                <!-- Barra superior tipo navegador -->
+                <div class="app-mockup__chrome">
+                  <div class="app-mockup__dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <a href="https://cheraul.com.ar" target="_blank" rel="noopener noreferrer" class="app-mockup__url">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    cheraul.com.ar
+                  </a>
+                  <span class="app-mockup__live">
+                    <span class="status-dot status-dot--live"></span> En línea
+                  </span>
+                </div>
+
+                <!-- Pestañas interactivas del mockup -->
+                <div class="mockup-tabs" role="tablist" aria-label="Vistas de Che, Raúl">
+                  <button class="mockup-tab is-active" type="button" role="tab" aria-selected="true" data-tab="asistente">Asistente IA</button>
+                  <button class="mockup-tab" type="button" role="tab" aria-selected="false" data-tab="alertas">Alertas &amp; QR</button>
+                  <button class="mockup-tab" type="button" role="tab" aria-selected="false" data-tab="npt">Tablero NPT</button>
+                </div>
+
+                <!-- Panel 1: Asistente IA interactivo -->
+                <div class="mockup-panel is-active" data-panel="asistente">
+                  <div class="chat-feed" id="raul-chat-feed" aria-live="polite">
+                    <div class="chat-msg chat-msg--user">
+                      <span class="chat-msg__meta">Turno Mañana · Supervisor</span>
+                      <p>Che Raúl, ¿cómo quedó la Bomba B-04 en el turno noche?</p>
+                    </div>
+                    <div class="chat-msg chat-msg--raul">
+                      <span class="chat-msg__meta">Che, Raúl · Bitácora verificada</span>
+                      <p>
+                        A las <strong>02:18 hs</strong> el operador reportó por voz una vibración leve en <strong>B-04 (QR #EQ-204)</strong>. Se cruzó con pico de 74 °C del sensor IoT. A las 02:55 hs se purgó el filtro y la temperatura estabilizó en <strong>61 °C</strong>.
+                      </p>
+                      <div class="chat-msg__chips">
+                        <span>Foto adjunta #14</span>
+                        <span>Sensor IoT OK</span>
+                        <span>Decisión: supervisión</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mockup-prompts">
+                    <span class="mockup-prompts__label">Probar consulta rápida:</span>
+                    <div class="mockup-prompts__list">
+                      <button type="button" class="prompt-chip" data-prompt="bomba">Estado Bomba B-04</button>
+                      <button type="button" class="prompt-chip" data-prompt="resumen">Resumen del turno</button>
+                      <button type="button" class="prompt-chip" data-prompt="pendientes">Pendientes críticos</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Alertas cruzadas & QR -->
+                <div class="mockup-panel" data-panel="alertas">
+                  <div class="alert-cards">
+                    <div class="alert-row alert-row--warn">
+                      <div class="alert-row__top">
+                        <span class="alert-tag alert-tag--warn">ALERTA CRUZADA · SENSOR + VOZ</span>
+                        <time>Hace 14 min</time>
+                      </div>
+                      <h5>Compresor C-02 · Presión de descarga</h5>
+                      <p>Sensor IoT marcó +8% sobre umbral nominal y el operador registró ruido metálico por radio canal 3.</p>
+                      <div class="alert-row__meta">
+                        <span>QR #CP-02</span>
+                        <span>Evidencia fotográfica verificada</span>
+                      </div>
+                    </div>
+
+                    <div class="alert-row">
+                      <div class="alert-row__top">
+                        <span class="alert-tag">TRAZABILIDAD QR · CAMPO</span>
+                        <time>Hace 48 min</time>
+                      </div>
+                      <h5>Válvula V-11 · Mantenimiento preventivo</h5>
+                      <p>Reemplazo de sello registrado con 2 fotografías y firma de operador en bitácora auditable.</p>
+                      <div class="alert-row__meta">
+                        <span>QR #VL-11</span>
+                        <span>Estado: Operativo</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Tablero NPT y exportación PDF -->
+                <div class="mockup-panel" data-panel="npt">
+                  <div class="npt-metrics">
+                    <div class="npt-kpi">
+                      <span>Reducción NPT</span>
+                      <strong>-31%</strong>
+                      <small>Últimos 30 días</small>
+                    </div>
+                    <div class="npt-kpi">
+                      <span>Traspasos auditados</span>
+                      <strong>100%</strong>
+                      <small>Sin pérdida de datos</small>
+                    </div>
+                    <div class="npt-kpi">
+                      <span>Tiempo de consulta</span>
+                      <strong>&lt; 6s</strong>
+                      <small>Voz o texto</small>
+                    </div>
+                  </div>
+
+                  <div class="npt-bars" aria-label="Comparativa semanal de horas operativas vs NPT">
+                    <div class="npt-bars__head">
+                      <span>Tendencia de Tiempo No Productivo (NPT)</span>
+                      <span class="npt-bars__legend">Sem 1 → Sem 4</span>
+                    </div>
+                    <div class="npt-chart">
+                      <div class="npt-col">
+                        <div class="npt-col__bar" style="height: 82%"></div>
+                        <span>S1</span>
+                      </div>
+                      <div class="npt-col">
+                        <div class="npt-col__bar" style="height: 64%"></div>
+                        <span>S2</span>
+                      </div>
+                      <div class="npt-col">
+                        <div class="npt-col__bar" style="height: 46%"></div>
+                        <span>S3</span>
+                      </div>
+                      <div class="npt-col">
+                        <div class="npt-col__bar npt-col__bar--active" style="height: 29%"></div>
+                        <span>S4</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="npt-footer">
+                    <span>Parte Diario Consolidado · Turno A/B</span>
+                    <a href="https://cheraul.com.ar" target="_blank" rel="noopener noreferrer" class="npt-pdf-btn">
+                      Exportar PDF en Demo ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CTA inferior móvil / refuerzo -->
+              <div class="mockup-cta-bar">
+                <span>Descubrí la plataforma completa en funcionamiento</span>
+                <a href="https://cheraul.com.ar" target="_blank" rel="noopener noreferrer" class="text-link">
+                  Abrir cheraul.com.ar ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. EQUIPO FUNDADOR -->
+    <section class="section" id="equipo">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="section-tag">EQUIPO FUNDADOR</span>
+          <h2 class="section-title">El equipo detrás de argeia</h2>
+          <p class="section-subtitle">
+            Tres perfiles complementarios que unen arquitectura de software, ingeniería de hardware y visión estratégica.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Carolina Badilla -->
+          <article class="team-card glass-card reveal">
+            <div class="team-card__top">
+              <div class="team-avatar" aria-label="Avatar profesional de Carolina Badilla">
+                <div class="team-avatar__ring"></div>
+                <span class="team-avatar__initials">CB</span>
+                <span class="team-avatar__badge" title="Software & IA">SW</span>
+              </div>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="linkedin-btn" aria-label="LinkedIn de Carolina Badilla">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="team-card__name">Carolina Badilla</h3>
+            <p class="team-card__role">Co-Founder &amp; CTO de Software</p>
+            <p class="team-card__bio">
+              Arquitectura cloud, desarrollo full-stack, ciberseguridad e integración de inteligencia artificial.
+            </p>
+          </article>
+
+          <!-- Nara Princic -->
+          <article class="team-card glass-card reveal reveal--delay-1">
+            <div class="team-card__top">
+              <div class="team-avatar" aria-label="Avatar profesional de Nara Princic">
+                <div class="team-avatar__ring"></div>
+                <span class="team-avatar__initials">NP</span>
+                <span class="team-avatar__badge" title="Hardware & IoT">HW</span>
+              </div>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="linkedin-btn" aria-label="LinkedIn de Nara Princic">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="team-card__name">Nara Princic</h3>
+            <p class="team-card__role">Co-Founder &amp; CTO de Hardware</p>
+            <p class="team-card__bio">
+              Diseño electrónico, sensometría industrial, sistemas embebidos y prototipado físico.
+            </p>
+          </article>
+
+          <!-- Nazareno Palavecino -->
+          <article class="team-card glass-card reveal reveal--delay-2">
+            <div class="team-card__top">
+              <div class="team-avatar" aria-label="Avatar profesional de Nazareno Palavecino">
+                <div class="team-avatar__ring"></div>
+                <span class="team-avatar__initials">NP</span>
+                <span class="team-avatar__badge" title="Estrategia y Negocios">CEO</span>
+              </div>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="linkedin-btn" aria-label="LinkedIn de Nazareno Palavecino">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="team-card__name">Nazareno Palavecino</h3>
+            <p class="team-card__role">Co-Founder &amp; CEO</p>
+            <p class="team-card__bio">
+              Estrategia comercial, desarrollo de negocios, validación en campo y relación con clientes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. CONTACTO Y PILOTOS -->
+    <section class="section section--contact" id="contacto">
+      <div class="container">
+        <div class="contact-layout glass-card reveal">
+          <!-- Información directa -->
+          <div class="contact-info">
+            <span class="section-tag">CONTACTO &amp; PILOTOS</span>
+            <h2 class="section-title">¿Querés llevar tus operaciones al siguiente nivel?</h2>
+            <p class="contact-info__subtitle">
+              Ya sea que busques implementar un piloto de Che, Raúl en tu operación o desarrollar una solución tecnológica a medida para tu empresa, conversemos.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <span class="contact-detail-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <span class="contact-detail-item__label">Ubicación</span>
+                  <strong>Neuquén, Patagonia Argentina</strong>
+                </div>
+              </div>
+
+              <div class="contact-detail-item">
+                <span class="contact-detail-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                </span>
+                <div>
+                  <span class="contact-detail-item__label">Producto Insignia</span>
+                  <a href="https://cheraul.com.ar" target="_blank" rel="noopener noreferrer" class="contact-detail-link">cheraul.com.ar ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-lockup">
+              <span class="contact-lockup__bar" aria-hidden="true"></span>
+              <div>
+                <div class="contact-lockup__name">A R G E I A</div>
+                <div class="contact-lockup__motto">IDEAS QUE AVANZAN</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <div class="contact-form-wrap">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="nombre">Nombre y apellido *</label>
+                  <input type="text" id="nombre" name="nombre" placeholder="Ej. Martín González" required autocomplete="name" />
+                </div>
+                <div class="form-field">
+                  <label for="empresa">Empresa / Organización *</label>
+                  <input type="text" id="empresa" name="empresa" placeholder="Ej. Servicios Energéticos S.A." required autocomplete="organization" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="rubro">Rubro / Industria *</label>
+                  <input type="text" id="rubro" name="rubro" placeholder="Ej. Oil &amp; Gas, Manufactura, Logística..." required />
+                </div>
+                <div class="form-field">
+                  <label for="contacto-canal">Email o WhatsApp *</label>
+                  <input type="text" id="contacto-canal" name="contacto" placeholder="nombre@empresa.com o +54 9 299..." required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <span class="form-label" id="interes-label">¿Qué te interesa explorar?</span>
+                <div class="interest-pills" role="radiogroup" aria-labelledby="interes-label">
+                  <label class="interest-pill">
+                    <input type="radio" name="interes" value="Piloto de Che, Raúl" checked />
+                    <span>Piloto de Che, Raúl</span>
+                  </label>
+                  <label class="interest-pill">
+                    <input type="radio" name="interes" value="Desarrollo a medida" />
+                    <span>Desarrollo a medida</span>
+                  </label>
+                  <label class="interest-pill">
+                    <input type="radio" name="interes" value="Otro" />
+                    <span>Otro</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="mensaje">Contanos sobre tu operación o desafío *</label>
+                <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cantidad de turnos, equipos, integración deseada o problema que querés resolver..." required></textarea>
+              </div>
+
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn--primary btn--lg btn--full">
+                <span>Enviar consulta</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" x2="11" y1="2" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Estado de confirmación visual -->
+            <div class="form-success" id="form-success" hidden aria-live="polite">
+              <div class="form-success__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <h3>¡Mensaje recibido!</h3>
+              <p id="form-success-summary">
+                Gracias por escribirnos. El equipo de <strong>argeia</strong> revisará tu consulta y se pondrá en contacto muy pronto.
+              </p>
+              <div class="form-success__actions">
+                <button type="button" class="btn btn--outline-glow" id="form-reset-btn">Enviar otra consulta</button>
+                <a href="https://cheraul.com.ar" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Ver Demo de Che, Raúl</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- G. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#inicio" class="brand" aria-label="argeia — Volver arriba">
+            <svg class="brand__icon" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="foot-a-grad" x1="18" y1="86" x2="96" y2="14" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#176B64" />
+                  <stop offset="48%" stop-color="#289A8E" />
+                  <stop offset="100%" stop-color="#58CEB3" />
+                </linearGradient>
+                <linearGradient id="foot-orbit-grad" x1="8" y1="88" x2="112" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#176E67" />
+                  <stop offset="45%" stop-color="#279A8E" />
+                  <stop offset="100%" stop-color="#6CE2C6" />
+                </linearGradient>
+                <mask id="foot-orbit-cut">
+                  <rect width="120" height="100" fill="white" />
+                  <path d="M 10 79 C 24 89, 76 68, 108 37" stroke="black" stroke-width="11" stroke-linecap="round" fill="none" />
+                </mask>
+              </defs>
+              <g mask="url(#foot-orbit-cut)">
+                <path d="M 60 11 C 54.5 11, 50.5 14.2, 47.6 19.2 L 19.5 68.5 L 38.2 68.5 L 57.6 33.4 C 58.6 31.6, 61.4 31.6, 62.4 33.4 L 87.2 86.2 C 88.2 88.2, 90.2 89.5, 92.5 89.5 L 106.5 89.5 L 72.4 19.2 C 69.5 14.2, 65.5 11, 60 11 Z" fill="url(#foot-a-grad)" />
+              </g>
+              <path d="M 18 63.5 C 7 74.5, 7.5 84.5, 19.5 86.2 C 39.5 89, 80.5 68.5, 105.5 41.2 C 113.5 32.5, 111.2 26.8, 101.8 27.6 C 97.6 28, 93.8 29.2, 91.2 30.6 C 95.5 29.5, 101.2 29.6, 102.6 32.4 C 104.2 35.4, 96.8 43.2, 84.5 52.6 C 63.2 68.8, 34.5 79.6, 20.5 77.6 C 14.2 76.7, 13.6 71.2, 18 63.5 Z" fill="url(#foot-orbit-grad)" />
+            </svg>
+            <span class="brand__wordmark">argeia</span>
+          </a>
+          <p class="footer__motto">IDEAS QUE AVANZAN</p>
+          <p class="footer__pillars">INNOVACIÓN · TECNOLOGÍA · FUTURO</p>
+        </div>
+
+        <nav class="footer__links" aria-label="Enlaces rápidos">
+          <div class="footer__col">
+            <h4>Navegación</h4>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#que-hacemos">Qué hacemos</a>
+            <a href="#che-raul">Che, Raúl</a>
+            <a href="#equipo">Equipo</a>
+            <a href="#contacto">Contacto</a>
+          </div>
+          <div class="footer__col">
+            <h4>Producto</h4>
+            <a href="https://cheraul.com.ar" target="_blank" rel="noopener noreferrer">cheraul.com.ar ↗</a>
+            <a href="#contacto">Solicitar Piloto</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 argeia. Todos los derechos reservados. Neuquén, Argentina.</p>
+        <div class="footer__palette" aria-hidden="true">
+          <span style="background:#0C3D3B"></span>
+          <span style="background:#228B82"></span>
+          <span style="background:#58CEB3"></span>
+          <span style="background:#EDEBE1"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

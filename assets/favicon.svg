@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C3D3B" />
+      <stop offset="100%" stop-color="#041B1A" />
+    </linearGradient>
+    <linearGradient id="icon-a" x1="12" y1="50" x2="50" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#176B64" />
+      <stop offset="50%" stop-color="#289A8E" />
+      <stop offset="100%" stop-color="#58CEB3" />
+    </linearGradient>
+    <mask id="fav-cut">
+      <rect width="64" height="64" fill="white" />
+      <path d="M 9 47 C 16 52, 42 41, 56 26" stroke="black" stroke-width="5.2" stroke-linecap="round" fill="none" />
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg-grad)" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#58CEB3" stroke-opacity="0.28" stroke-width="1.5" />
+  <g transform="translate(5, 8) scale(0.45)">
+    <g mask="url(#fav-cut)">
+      <path d="M 60 11 C 54.5 11, 50.5 14.2, 47.6 19.2 L 19.5 68.5 L 38.2 68.5 L 57.6 33.4 C 58.6 31.6, 61.4 31.6, 62.4 33.4 L 87.2 86.2 C 88.2 88.2, 90.2 89.5, 92.5 89.5 L 106.5 89.5 L 72.4 19.2 C 69.5 14.2, 65.5 11, 60 11 Z" fill="url(#icon-a)" />
+    </g>
+    <path d="M 18 63.5 C 7 74.5, 7.5 84.5, 19.5 86.2 C 39.5 89, 80.5 68.5, 105.5 41.2 C 113.5 32.5, 111.2 26.8, 101.8 27.6 C 97.6 28, 93.8 29.2, 91.2 30.6 C 95.5 29.5, 101.2 29.6, 102.6 32.4 C 104.2 35.4, 96.8 43.2, 84.5 52.6 C 63.2 68.8, 34.5 79.6, 20.5 77.6 C 14.2 76.7, 13.6 71.2, 18 63.5 Z" fill="url(#icon-a)" />
+  </g>
+</svg>

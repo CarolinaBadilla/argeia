@@ -518,6 +518,17 @@ textarea:focus-visible {
   min-height: 100svh;
   display: flex;
   align-items: center;
+  overflow: clip;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
 }
 
 @media (min-width: 960px) {
@@ -528,6 +539,8 @@ textarea:focus-visible {
 }
 
 .hero__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
   gap: 52px;
@@ -993,6 +1006,62 @@ textarea:focus-visible {
   }
 }
 
+/* Magnetic Spotlight / Glow Cards (Pilares, Che, Raúl y Equipo) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-opacity: 0;
+}
+
+.spotlight-card::before,
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spotlight-opacity);
+  transition: opacity 0.35s ease;
+}
+
+/* Soft radial surface glow behind content */
+.spotlight-card::before {
+  z-index: 0;
+  background: radial-gradient(
+    520px circle at var(--mouse-x) var(--mouse-y),
+    rgba(88, 206, 179, 0.14) 0%,
+    rgba(34, 139, 130, 0.06) 36%,
+    transparent 68%
+  );
+}
+
+/* Luminous magnetic border highlight */
+.spotlight-card::after {
+  z-index: 3;
+  padding: 1.5px;
+  background: radial-gradient(
+    360px circle at var(--mouse-x) var(--mouse-y),
+    rgba(88, 206, 179, 0.85) 0%,
+    rgba(34, 139, 130, 0.38) 42%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.spotlight-card > *:not(.pillar-card__num):not(.product-shell__glow) {
+  position: relative;
+  z-index: 1;
+}
+
 .pillar-card {
   position: relative;
   padding: 32px 28px;
@@ -1001,24 +1070,10 @@ textarea:focus-visible {
   overflow: hidden;
 }
 
-.pillar-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at top right, rgba(88, 206, 179, 0.14), transparent 60%);
-  opacity: 0;
-  transition: opacity var(--transition);
-  pointer-events: none;
-}
-
 .pillar-card:hover {
   transform: translateY(-6px);
   border-color: var(--border-glow);
   box-shadow: var(--shadow-card), var(--shadow-glow);
-}
-
-.pillar-card:hover::before {
-  opacity: 1;
 }
 
 .pillar-card__icon {
@@ -1765,9 +1820,11 @@ textarea:focus-visible {
 }
 
 .team-card {
-  padding: 30px 26px;
+  padding: 36px 30px 30px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
 }
 
 .team-card:hover {
@@ -1776,97 +1833,89 @@ textarea:focus-visible {
   box-shadow: var(--shadow-card), var(--shadow-glow);
 }
 
-.team-card__top {
+.team-card__body {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 22px;
+  flex-direction: column;
 }
 
-.team-avatar {
-  position: relative;
-  width: 78px;
-  height: 78px;
-  border-radius: 22px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, #0C3D3B 0%, #062220 100%);
-  border: 1px solid rgba(88, 206, 179, 0.35);
-  box-shadow: inset 0 0 24px rgba(88, 206, 179, 0.12);
-}
-
-.team-avatar__ring {
-  position: absolute;
-  inset: -4px;
-  border-radius: 25px;
-  border: 1px dashed rgba(88, 206, 179, 0.22);
-  pointer-events: none;
-}
-
-.team-avatar__initials {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 600;
+.team-card__accent {
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: var(--radius-pill);
   background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  box-shadow: 0 0 14px rgba(88, 206, 179, 0.45);
+  margin-bottom: 22px;
+  transition: width var(--transition);
 }
 
-.team-avatar__badge {
-  position: absolute;
-  bottom: -6px;
-  right: -8px;
-  font-family: var(--font-display);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--bg-primary);
-  color: var(--accent-bright);
-  border: 1px solid rgba(88, 206, 179, 0.45);
-}
-
-.linkedin-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: rgba(12, 61, 59, 0.52);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  transition: color var(--transition), border-color var(--transition), background var(--transition), transform var(--transition);
-}
-
-.linkedin-btn:hover {
-  color: var(--bg-primary);
-  background: var(--accent-bright);
-  border-color: var(--accent-bright);
-  transform: translateY(-2px);
+.team-card:hover .team-card__accent {
+  width: 68px;
 }
 
 .team-card__name {
   font-family: var(--font-display);
-  font-size: 1.24rem;
+  font-size: 1.38rem;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--text-primary);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .team-card__role {
   font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: 0.94rem;
+  font-weight: 600;
   color: var(--accent-bright);
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .team-card__bio {
-  font-size: 0.94rem;
+  font-size: 0.97rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.7;
+}
+
+.linkedin-cta {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(12, 61, 59, 0.48);
+  border: 1.5px solid var(--accent-bright);
+  box-shadow: 0 0 20px rgba(88, 206, 179, 0.14);
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.linkedin-cta__arrow {
+  transition: transform var(--transition);
+}
+
+.linkedin-cta:hover,
+.linkedin-cta:focus-visible {
+  background: var(--gradient-accent);
+  border-color: var(--accent-bright);
+  color: var(--bg-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(88, 206, 179, 0.34);
+}
+
+.linkedin-cta:hover .linkedin-cta__arrow,
+.linkedin-cta:focus-visible .linkedin-cta__arrow {
+  transform: translate(2px, -2px);
+}
+
+.linkedin-cta:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
 }
 
 /* ==========================================================================

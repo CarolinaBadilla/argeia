@@ -227,4 +227,342 @@
       });
     }
   }
+
+  /* ------------------------------------------------------------------------
+     6. Hero Interactive Orbital Waves & Flowing Particles Canvas
+     ------------------------------------------------------------------------ */
+  const heroSection = document.getElementById('inicio');
+  const heroCanvas = document.getElementById('hero-orbital-canvas');
+
+  if (heroSection && heroCanvas && heroCanvas.getContext) {
+    const ctx = heroCanvas.getContext('2d');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = null;
+    let isHeroVisible = true;
+    let time = 0;
+
+    // Smooth damped cursor state (in hero coordinates)
+    const pointer = {
+      x: 0,
+      y: 0,
+      targetX: 0,
+      targetY: 0,
+      normX: 0,
+      normY: 0,
+      targetNormX: 0,
+      targetNormY: 0,
+      active: false
+    };
+
+    // Tilted orbital rings evoking argeia's orbital swoosh
+    const orbits = [
+      { rxRatio: 0.44, ryRatio: 0.21, tilt: -0.34, phase: 0.0, speed: 0.0042, stroke: 'rgba(88, 206, 179, 0.22)', lineWidth: 1.35, depth: 1.0 },
+      { rxRatio: 0.56, ryRatio: 0.26, tilt: -0.30, phase: 1.7, speed: -0.0031, stroke: 'rgba(34, 139, 130, 0.24)', lineWidth: 1.15, depth: 1.45 },
+      { rxRatio: 0.34, ryRatio: 0.15, tilt: -0.38, phase: 3.1, speed: 0.0056, stroke: 'rgba(88, 206, 179, 0.14)', lineWidth: 0.9, depth: 0.7 }
+    ];
+
+    let particles = [];
+
+    const buildParticles = () => {
+      const isMobile = width < 768;
+      const count = isMobile ? 28 : 54;
+      particles = Array.from({ length: count }, (_, idx) => {
+        const orbitIndex = idx % orbits.length;
+        const isBright = idx % 3 !== 0;
+        return {
+          orbitIndex,
+          angle: (idx / count) * Math.PI * 2 + Math.random() * 0.6,
+          speed: (0.0018 + Math.random() * 0.0026) * (orbitIndex === 1 ? -1 : 1),
+          radialOffset: (Math.random() - 0.5) * (isMobile ? 26 : 54),
+          radius: isBright ? 1.35 + Math.random() * 1.45 : 1.0 + Math.random() * 1.0,
+          alpha: isBright ? 0.45 + Math.random() * 0.45 : 0.25 + Math.random() * 0.35,
+          color: isBright ? '88, 206, 179' : '34, 139, 130',
+          offsetX: 0,
+          offsetY: 0,
+          x: 0,
+          y: 0
+        };
+      });
+    };
+
+    const resizeCanvas = () => {
+      const rect = heroSection.getBoundingClientRect();
+      width = Math.max(rect.width, 320);
+      height = Math.max(rect.height, 420);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      heroCanvas.width = Math.round(width * dpr);
+      heroCanvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      buildParticles();
+      if (prefersReducedMotion) {
+        drawFrame(true);
+      }
+    };
+
+    const drawOrbitalRibbons = (cx, cy) => {
+      orbits.forEach((orb, index) => {
+        const px = pointer.normX * 22 * orb.depth;
+        const py = pointer.normY * 14 * orb.depth;
+        const rx = Math.min(width * orb.rxRatio, 680);
+        const ry = Math.min(height * orb.ryRatio, 230);
+        const tilt = orb.tilt + pointer.normX * 0.035;
+
+        ctx.save();
+        ctx.translate(cx + px, cy + py);
+        ctx.rotate(tilt);
+
+        // Soft glowing elliptical ribbon
+        const grad = ctx.createLinearGradient(-rx, 0, rx, 0);
+        grad.addColorStop(0, 'rgba(34, 139, 130, 0.03)');
+        grad.addColorStop(0.32, 'rgba(34, 139, 130, 0.24)');
+        grad.addColorStop(0.68, 'rgba(88, 206, 179, 0.42)');
+        grad.addColorStop(1, 'rgba(88, 206, 179, 0.04)');
+
+        ctx.beginPath();
+        const segments = 90;
+        for (let i = 0; i <= segments; i++) {
+          const theta = (i / segments) * Math.PI * 2;
+          const wave = Math.sin(theta * 3 + time * (1.2 + index * 0.25) + orb.phase) * 7;
+          const x = Math.cos(theta) * (rx + wave);
+          const y = Math.sin(theta) * (ry + wave * 0.5);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = orb.lineWidth;
+        ctx.stroke();
+
+        // Luminous traveling comet arc along the orbit
+        const arcStart = (time * (0.42 + index * 0.12) + orb.phase) % (Math.PI * 2);
+        const arcLen = 0.65;
+        ctx.beginPath();
+        const arcSteps = 22;
+        for (let i = 0; i <= arcSteps; i++) {
+          const theta = arcStart + (i / arcSteps) * arcLen;
+          const wave = Math.sin(theta * 3 + time * (1.2 + index * 0.25) + orb.phase) * 7;
+          const x = Math.cos(theta) * (rx + wave);
+          const y = Math.sin(theta) * (ry + wave * 0.5);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        const headX = Math.cos(arcStart + arcLen) * rx;
+        const headY = Math.sin(arcStart + arcLen) * ry;
+        const tailX = Math.cos(arcStart) * rx;
+        const tailY = Math.sin(arcStart) * ry;
+        const cometGrad = ctx.createLinearGradient(tailX, tailY, headX, headY);
+        cometGrad.addColorStop(0, 'rgba(88, 206, 179, 0)');
+        cometGrad.addColorStop(1, 'rgba(88, 206, 179, 0.65)');
+        ctx.strokeStyle = cometGrad;
+        ctx.lineWidth = orb.lineWidth + 1.1;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.restore();
+      });
+    };
+
+    const drawParticles = (cx, cy, staticMode) => {
+      const attractRadius = 170;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const orb = orbits[p.orbitIndex];
+
+        if (!staticMode) {
+          p.angle += p.speed;
+        }
+
+        const rx = Math.min(width * orb.rxRatio, 680) + p.radialOffset;
+        const ry = Math.min(height * orb.ryRatio, 230) + p.radialOffset * 0.45;
+        const tilt = orb.tilt + pointer.normX * 0.035;
+        const cosT = Math.cos(tilt);
+        const sinT = Math.sin(tilt);
+
+        const lx = Math.cos(p.angle) * rx;
+        const ly = Math.sin(p.angle) * ry;
+
+        const baseX = cx + pointer.normX * 22 * orb.depth + (lx * cosT - ly * sinT);
+        const baseY = cy + pointer.normY * 14 * orb.depth + (lx * sinT + ly * cosT);
+
+        // Subtle magnetic attraction toward cursor
+        let targetOx = 0;
+        let targetOy = 0;
+        if (pointer.active && hasFinePointer && !staticMode) {
+          const dx = pointer.x - baseX;
+          const dy = pointer.y - baseY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1 && dist < attractRadius) {
+            const pull = Math.pow(1 - dist / attractRadius, 2) * 26;
+            targetOx = (dx / dist) * pull;
+            targetOy = (dy / dist) * pull;
+          }
+        }
+
+        p.offsetX += (targetOx - p.offsetX) * 0.08;
+        p.offsetY += (targetOy - p.offsetY) * 0.08;
+
+        p.x = baseX + p.offsetX;
+        p.y = baseY + p.offsetY;
+
+        // Soft halo + crisp particle core
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius * 3.1, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color}, ${p.alpha * 0.14})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+        ctx.fill();
+
+        // Faint energy filament to cursor when nearby
+        if (pointer.active && hasFinePointer && !staticMode) {
+          const distToCursor = Math.hypot(pointer.x - p.x, pointer.y - p.y);
+          if (distToCursor < 135) {
+            const linkAlpha = (1 - distToCursor / 135) * 0.24;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(88, 206, 179, ${linkAlpha.toFixed(3)})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+      }
+    };
+
+    const drawFrame = (staticMode = false) => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Smoothly damp cursor coordinates
+      pointer.normX += (pointer.targetNormX - pointer.normX) * 0.06;
+      pointer.normY += (pointer.targetNormY - pointer.normY) * 0.06;
+      pointer.x += (pointer.targetX - pointer.x) * 0.12;
+      pointer.y += (pointer.targetY - pointer.y) * 0.12;
+
+      const cx = width >= 980 ? width * 0.62 : width * 0.5;
+      const cy = height * 0.52;
+
+      drawOrbitalRibbons(cx, cy);
+      drawParticles(cx, cy, staticMode);
+
+      if (!staticMode) {
+        time += 0.014;
+      }
+    };
+
+    const tick = () => {
+      if (!isHeroVisible || document.hidden) {
+        rafId = null;
+        return;
+      }
+      drawFrame(false);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startAnimation = () => {
+      if (prefersReducedMotion || rafId !== null || !isHeroVisible || document.hidden) return;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const stopAnimation = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    if (hasFinePointer && !prefersReducedMotion) {
+      heroSection.addEventListener('pointermove', (event) => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        pointer.targetX = x;
+        pointer.targetY = y;
+        pointer.targetNormX = (x / rect.width - 0.5) * 2;
+        pointer.targetNormY = (y / rect.height - 0.5) * 2;
+        pointer.active = true;
+      }, { passive: true });
+
+      heroSection.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        pointer.targetNormX = 0;
+        pointer.targetNormY = 0;
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          isHeroVisible = entries[0].isIntersecting;
+          if (isHeroVisible) startAnimation();
+          else stopAnimation();
+        },
+        { threshold: 0.02 }
+      );
+      heroObserver.observe(heroSection);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAnimation();
+      else startAnimation();
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resizeCanvas, 120);
+    }, { passive: true });
+
+    resizeCanvas();
+    if (!prefersReducedMotion) {
+      startAnimation();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Magnetic Spotlight / Glow on Main Cards (Pilares, Che, Raúl, Equipo)
+     ------------------------------------------------------------------------ */
+  const spotlightCards = document.querySelectorAll('.spotlight-card');
+  const canUseSpotlight =
+    spotlightCards.length > 0 &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canUseSpotlight) {
+    spotlightCards.forEach((card) => {
+      let framePending = false;
+      let latestX = 0;
+      let latestY = 0;
+
+      const updateSpotlight = () => {
+        framePending = false;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${(latestX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--mouse-y', `${(latestY - rect.top).toFixed(1)}px`);
+        card.style.setProperty('--spotlight-opacity', '1');
+      };
+
+      card.addEventListener('pointermove', (event) => {
+        latestX = event.clientX;
+        latestY = event.clientY;
+        if (!framePending) {
+          framePending = true;
+          window.requestAnimationFrame(updateSpotlight);
+        }
+      }, { passive: true });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--spotlight-opacity', '0');
+      });
+    });
+  }
 })();

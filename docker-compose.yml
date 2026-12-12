@@ -1,0 +1,14 @@
+services:
+  argeia-web:
+    build:
+      context: .
+      args:
+        - VITE_WEB3FORMS_KEY=${VITE_WEB3FORMS_KEY}
+    container_name: argeia-landing
+    restart: unless-stopped
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true

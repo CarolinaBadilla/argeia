@@ -129,8 +129,8 @@
       userMeta: 'Turno Mañana · Jefe de Planta',
       question: 'Dame el resumen ejecutivo del turno noche antes de la reunión.',
       answer:
-        'Se registraron <strong>11 novedades por voz</strong> y <strong>2 alertas cruzadas</strong> en 8 horas. Sin detenciones no programadas (0 min NPT). Válvula V-11 quedó con mantenimiento preventivo cerrado y evidencia fotográfica completa.',
-      chips: ['11 reportes auditados', '0 min NPT', 'PDF listo para exportar']
+        'Se registraron <strong>11 novedades por voz</strong> y <strong>2 alertas cruzadas</strong> en 8 horas, todas vinculadas a su código QR. Válvula V-11 quedó con mantenimiento preventivo cerrado y evidencia fotográfica completa.',
+      chips: ['11 reportes auditados', 'Evidencia fotográfica', 'Traspaso completo']
     },
     pendientes: {
       userMeta: 'Turno Mañana · Mantenimiento',
@@ -177,16 +177,24 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Contact & Pilots Form Validation + Visual Confirmation
+     5. Contact & Pilots Form — Web3Forms Integration + Validation
      ------------------------------------------------------------------------ */
   const contactForm = document.getElementById('contact-form');
   const formError = document.getElementById('form-error');
   const formSuccess = document.getElementById('form-success');
   const formSuccessSummary = document.getElementById('form-success-summary');
   const formResetBtn = document.getElementById('form-reset-btn');
+  const submitBtn = document.getElementById('contact-submit-btn');
+  const submitLabel = document.getElementById('contact-submit-label');
+
+  const showFormError = (msg) => {
+    if (!formError) return;
+    formError.textContent = msg;
+    formError.hidden = false;
+  };
 
   if (contactForm && formSuccess) {
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const nombre = contactForm.nombre.value.trim();
@@ -196,12 +204,17 @@
       const mensaje = contactForm.mensaje.value.trim();
       const interesInput = contactForm.querySelector('input[name="interes"]:checked');
       const interes = interesInput ? interesInput.value : 'Piloto de Che, Raúl';
+      const botcheckInput = contactForm.querySelector('input[name="botcheck"]');
+      const botcheck = botcheckInput && botcheckInput.checked ? '1' : '';
 
       if (!nombre || !empresa || !rubro || !contacto || !mensaje) {
-        if (formError) {
-          formError.textContent = 'Por favor completá todos los campos obligatorios para que podamos responderte.';
-          formError.hidden = false;
-        }
+        showFormError('Por favor completá todos los campos obligatorios para que podamos responderte.');
+        return;
+      }
+
+      const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+      if (!accessKey) {
+        showFormError('Falta configurar la variable de entorno VITE_WEB3FORMS_KEY para enviar consultas.');
         return;
       }
 
@@ -209,12 +222,53 @@
         formError.hidden = true;
       }
 
-      if (formSuccessSummary) {
-        formSuccessSummary.textContent = `Gracias, ${nombre}. Recibimos tu solicitud sobre "${interes}" para ${empresa} (${rubro}). El equipo de argeia te contactará vía ${contacto}.`;
-      }
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Enviando...';
 
-      contactForm.hidden = true;
-      formSuccess.hidden = false;
+      const payload = {
+        access_key: accessKey,
+        subject: 'Nueva consulta desde la web de argeia',
+        from_name: 'Web argeia',
+        cc: 'nazapekas@gmail.com, princiclozzanara3@gmail.com',
+        botcheck,
+        nombre,
+        empresa,
+        rubro,
+        contacto,
+        interes,
+        mensaje
+      };
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          if (formSuccessSummary) {
+            formSuccessSummary.textContent = `Gracias, ${nombre}. Enviamos tu consulta sobre "${interes}" para ${empresa} (${rubro}). El equipo de argeia se pondrá en contacto vía ${contacto}.`;
+          }
+          contactForm.reset();
+          contactForm.hidden = true;
+          formSuccess.hidden = false;
+        } else {
+          showFormError(
+            result.message || 'No pudimos enviar tu consulta en este momento. Por favor intentá nuevamente.'
+          );
+        }
+      } catch (_err) {
+        showFormError('Error de conexión al enviar el formulario. Revisá tu red e intentá nuevamente.');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Enviar consulta';
+      }
     });
 
     if (formResetBtn) {

@@ -227,8 +227,8 @@
 
       const payload = {
         access_key: accessKey,
-        subject: 'Nueva consulta desde la web de argeia',
-        from_name: 'Web argeia',
+        subject: 'Nueva consulta desde la web de aristia',
+        from_name: 'Web aristia',
         cc: 'nazapekas@gmail.com, princiclozzanara3@gmail.com',
         botcheck,
         nombre,
@@ -253,7 +253,7 @@
 
         if (response.ok && result.success) {
           if (formSuccessSummary) {
-            formSuccessSummary.textContent = `Gracias, ${nombre}. Enviamos tu consulta sobre "${interes}" para ${empresa} (${rubro}). El equipo de argeia se pondrá en contacto vía ${contacto}.`;
+            formSuccessSummary.textContent = `Gracias, ${nombre}. Enviamos tu consulta sobre "${interes}" para ${empresa} (${rubro}). El equipo de aristia se pondrá en contacto vía ${contacto}.`;
           }
           contactForm.reset();
           contactForm.hidden = true;
@@ -313,7 +313,7 @@
       active: false
     };
 
-    // Tilted orbital rings evoking argeia's orbital swoosh
+    // Tilted orbital rings evoking aristia's orbital swoosh
     const orbits = [
       { rxRatio: 0.44, ryRatio: 0.21, tilt: -0.34, phase: 0.0, speed: 0.0042, stroke: 'rgba(88, 206, 179, 0.22)', lineWidth: 1.35, depth: 1.0 },
       { rxRatio: 0.56, ryRatio: 0.26, tilt: -0.30, phase: 1.7, speed: -0.0031, stroke: 'rgba(34, 139, 130, 0.24)', lineWidth: 1.15, depth: 1.45 },

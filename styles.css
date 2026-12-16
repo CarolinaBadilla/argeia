@@ -588,7 +588,7 @@ textarea:focus-visible {
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(2.05rem, 4.3vw, 3.35rem);
+  font-size: clamp(1.8rem, 3.75vw, 2.9rem);
   font-weight: 600;
   line-height: 1.14;
   letter-spacing: -0.025em;
@@ -597,7 +597,7 @@ textarea:focus-visible {
 }
 
 .hero__subtitle {
-  font-size: clamp(1rem, 1.35vw, 1.13rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
   color: var(--text-secondary);
   max-width: 590px;
   margin-bottom: 32px;
